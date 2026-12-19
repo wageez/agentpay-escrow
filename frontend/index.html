@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentPay Escrow — Stellar Soroban</title>
+<meta name="description" content="Escrow pembayaran AI agent di Stellar Soroban: payer deposit, agent kerjakan task, release atau refund.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">✦</div>
+    <div>
+      <h1>AgentPay Escrow</h1>
+      <p>Bayar AI agent dengan aman di Stellar Soroban</p>
+    </div>
+  </div>
+  <span class="badge badge-demo" id="modeBadge">Demo mode — testnet contract di config.json</span>
+</header>
+
+<main class="layout">
+  <section class="hero card">
+    <h2>Payer deposit. Agent bekerja. Dana hanya cair saat task selesai.</h2>
+    <p>Escrow mengunci dana di smart contract: <strong>release</strong> ke agent bila hasil diterima,
+       <strong>refund</strong> ke payer bila deadline lewat / task gagal. Tanpa saling percaya, tanpa perantara.</p>
+    <ol class="steps">
+      <li><b>1. Buat escrow</b><span>Isi alamat agent, jumlah, deadline, deskripsi task</span></li>
+      <li><b>2. Agent kerjakan task</b><span>Hash task tercatat sebagai bukti kesepakatan</span></li>
+      <li><b>3. Release / refund</b><span>Payer melepas dana, atau menarik kembali setelah deadline</span></li>
+    </ol>
+    <div class="stats" id="stats" aria-live="polite"></div>
+  </section>
+
+  <section class="card" aria-labelledby="createTitle">
+    <h2 id="createTitle">Buat escrow baru</h2>
+    <form id="escrowForm">
+      <label>Alamat agent (Stellar G…)
+        <input id="agent" required placeholder="GXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+               autocomplete="off" spellcheck="false">
+        <small>Demo: alamat contoh apa pun diterima, tidak ada wallet yang dipakai.</small>
+      </label>
+      <div class="row">
+        <label>Jumlah (XLM)
+          <input id="amount" type="number" min="0.0000001" step="any" required placeholder="25">
+        </label>
+        <label>Deadline
+          <input id="deadline" type="datetime-local" required>
+        </label>
+      </div>
+      <label>Deskripsi task
+        <textarea id="task" rows="3" required
+          placeholder="Contoh: Ringkas 10 artikel jadi laporan 1 halaman, kirim sebagai PDF"></textarea>
+        <small>Hash SHA-256 deskripsi dihitung otomatis &amp; disimpan bersama escrow.</small>
+      </label>
+      <p class="hash-preview">Task hash: <code id="hashPreview">—</code></p>
+      <button type="submit" class="btn btn-primary">🔒 Kunci dana di escrow (demo)</button>
+      <p class="msg" id="formMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card wide" aria-labelledby="listTitle">
+    <div class="list-head">
+      <h2 id="listTitle">Daftar escrow</h2>
+      <div class="filters" role="tablist" aria-label="Filter status">
+        <button class="chip active" data-filter="all">Semua</button>
+        <button class="chip" data-filter="Funded">Aktif</button>
+        <button class="chip" data-filter="Released">Released</button>
+        <button class="chip" data-filter="Refunded">Refunded</button>
+      </div>
+      <button class="btn btn-ghost" id="resetBtn" title="Hapus data demo lokal dan muat ulang contoh">↺ Reset demo</button>
+    </div>
+    <div id="escrowList"></div>
+    <p class="empty" id="emptyMsg" hidden>Belum ada escrow. Buat yang pertama di formulir di atas.</p>
+  </section>
+
+  <section class="card wide" aria-labelledby="proofTitle">
+    <h2 id="proofTitle">Bukti testnet</h2>
+    <p class="muted">Diisi koordinator setelah kontrak ter-deploy: edit <code>frontend/config.json</code>
+       (<code>contractId</code>, <code>deployTxHash</code>, <code>sampleTxHashes</code>). Panel ini membacanya otomatis.</p>
+    <dl class="proof" id="proofPanel"><dt>Status</dt><dd>Memuat config.json…</dd></dl>
+  </section>
+</main>
+
+<footer>
+  AgentPay Escrow · Stellar Hacks: Full Orbit · Demo lokal — tidak memakai dana/wallet siapa pun.
+  State tersimpan di <code>localStorage</code> browser ini.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
