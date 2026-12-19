@@ -1,0 +1,13 @@
+target/
+contracts/target/
+*.wasm
+.env
+.env.*
+!.env.example
+# Stellar CLI identity/secret material — never commit
+.stellar/
+stellar-identity/
+*.secret
+node_modules/
+.DS_Store
+*.log
